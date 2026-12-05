@@ -52,6 +52,7 @@
 ### 映射路径说明
 
 - `AGENTS.md` $\rightarrow$ `~/.codex/AGENTS.md`（Codex 全局系统规则）
+- `AGENTS.md` $\rightarrow$ `~/.pi/agent/AGENTS.md`（Pi 用户级上下文文件，agent dir 可由 `PI_CODING_AGENT_DIR` 指定）
 - `docs/*.md` $\rightarrow$ `~/.agents/docs/*.md`（跨项目共享的细分规范与事实源）
 - Claude Code：读取 `~/.claude/CLAUDE.md` 作为全局上下文，本脚本不自动接线，需手动接入（如 `ln -sf ~/.codex/AGENTS.md ~/.claude/CLAUDE.md`；接入前先与既有个人内容合并备份）
 
