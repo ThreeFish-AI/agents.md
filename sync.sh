@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # ==============================================================================
 # Script: sync.sh
-# Purpose: 一键将本仓库的 AGENTS.md 及 docs/* 细分规范应用至本机全局环境 (~/.codex, ~/.agents/docs)
+# Purpose: 一键将本仓库的 AGENTS.md 及 docs/* 细分规范应用至本机全局环境 (~/.codex, ~/.pi/agent, ~/.agents/docs)
 # ==============================================================================
 
 set -euo pipefail
@@ -22,7 +22,27 @@ if [[ -f "$PROJECT_ROOT/.git" ]]; then
   exit 1
 fi
 GLOBAL_CODEX_DIR="$HOME/.codex"
+# Pi 的 agent dir（读取其中的 AGENTS.md 作为用户级上下文，见 pi docs/configuration.md「Context files」）
+GLOBAL_PI_AGENT_DIR="${PI_CODING_AGENT_DIR:-$HOME/.pi/agent}"
 GLOBAL_AGENTS_DOCS_DIR="$HOME/.agents/docs"
+
+# distribute <源文件> <目标>：--link 用软链，否则复制；目标是旧软链时先摘除防 cp 写穿，是目录时拒绝
+distribute() {
+  local source="$1" target="$2"
+  if [ "$USE_SYMLINK" = true ]; then
+    ln -sf "$source" "$target"
+    echo -e "  [链接] $source -> ${YELLOW}$target${NC}"
+  else
+    if [[ -L "$target" ]]; then
+      rm -f "$target"
+    elif [[ -d "$target" ]]; then
+      echo "错误: 分发目标 $target 为目录，请先手动处理" >&2
+      exit 1
+    fi
+    cp -f "$source" "$target"
+    echo -e "  [复制] $(basename "$source") -> ${YELLOW}$target${NC}"
+  fi
+}
 
 USE_SYMLINK=false
 
@@ -52,27 +72,17 @@ echo -e "${BLUE}==> 开始应用规范到本机全局环境...${NC}"
 
 # 1. 确保全局目录存在
 mkdir -p "$GLOBAL_CODEX_DIR"
+mkdir -p "$GLOBAL_PI_AGENT_DIR"
 mkdir -p "$GLOBAL_AGENTS_DOCS_DIR"
 
-# 2. 同步 AGENTS.md -> ~/.codex/AGENTS.md
+# 2. 同步 AGENTS.md -> ~/.codex/AGENTS.md 与 ~/.pi/agent/AGENTS.md
 SOURCE_AGENTS="$PROJECT_ROOT/AGENTS.md"
 TARGET_AGENTS="$GLOBAL_CODEX_DIR/AGENTS.md"
 
 if [[ -f "$SOURCE_AGENTS" ]]; then
-  if [ "$USE_SYMLINK" = true ]; then
-    ln -sf "$SOURCE_AGENTS" "$TARGET_AGENTS"
-    echo -e "  [链接] $SOURCE_AGENTS -> ${YELLOW}$TARGET_AGENTS${NC}"
-  else
-    # 目标为 symlink（旧 --link 残留）时先摘除防 cp 写穿；目标为目录时拒绝，防误嵌套
-    if [[ -L "$TARGET_AGENTS" ]]; then
-      rm -f "$TARGET_AGENTS"
-    elif [[ -d "$TARGET_AGENTS" ]]; then
-      echo "错误: 分发目标 $TARGET_AGENTS 为目录，请先手动处理" >&2
-      exit 1
-    fi
-    cp -f "$SOURCE_AGENTS" "$TARGET_AGENTS"
-    echo -e "  [复制] AGENTS.md -> ${YELLOW}$TARGET_AGENTS${NC}"
-  fi
+  distribute "$SOURCE_AGENTS" "$TARGET_AGENTS"
+  # 2b. AGENTS.md -> ~/.pi/agent/AGENTS.md（Pi 用户级上下文文件）
+  distribute "$SOURCE_AGENTS" "$GLOBAL_PI_AGENT_DIR/AGENTS.md"
 else
   echo "错误: 未找到源文件 $SOURCE_AGENTS" >&2
   exit 1
@@ -86,19 +96,7 @@ if [[ -d "$SOURCE_DOCS_DIR" ]]; then
     if [[ -f "$doc" ]]; then
       filename="$(basename "$doc")"
       target_doc="$GLOBAL_AGENTS_DOCS_DIR/$filename"
-      if [ "$USE_SYMLINK" = true ]; then
-        ln -sf "$doc" "$target_doc"
-        echo -e "  [链接] docs/$filename -> ${YELLOW}$target_doc${NC}"
-      else
-        if [[ -L "$target_doc" ]]; then
-          rm -f "$target_doc"
-        elif [[ -d "$target_doc" ]]; then
-          echo "错误: 分发目标 $target_doc 为目录，请先手动处理" >&2
-          exit 1
-        fi
-        cp -f "$doc" "$target_doc"
-        echo -e "  [复制] docs/$filename -> ${YELLOW}$target_doc${NC}"
-      fi
+      distribute "$doc" "$target_doc"
     fi
   done
 fi
