@@ -73,8 +73,8 @@
   9. **Markdown Source Layout (Markdown 源码排版)**：Markdown 正文的一个段落（含引用段与列表项）只占一个物理行，句内与句间一律不手动折行（按列宽折行与一句一行的 Semantic Line Breaks 式同禁），显示行宽交给 Renderer 与编辑器软折行；有意的分隔用空行、列表项或空 `>` 行承载，确需语义级换行的位置用显式 Hard Line Break（行尾 `\` 或 `<br>`）。适用范围（含 PR/Issue/Discussion 正文与评论）、豁免清单、判定依据与反方回应、正负例及 awk 检测门禁，详见 [Markdown Source Layout Specifications](~/.agents/docs/markdown-source-layout-specifications.md)。
 - **UI Table Design Norms (UI 表格设计规范)**：
   1. **样式一致性**：保持全局 UI 表格风格的一致性；
-  2. **列宽固定与对齐**：表格列宽必须固定。不同表格中具有相同属性的列应采用相同的固定列宽，列的设计宽度应与其实际内容的长度相匹配；
-  3. **溢出处理与 Tooltip**：列名与单元格内容默认禁止折行（保持单行显示）。超出列宽的部分使用省略号（`...`）物理截断，并配置 Tooltip 悬浮展示完整内容；
+  2. **列宽 token 与按比例收缩**：列宽以 token 定义且分两档：理想宽度（容纳典型内容）与下限（表头实测宽，再窄表头即被截断），不同表格中具有相同属性的列共用同一 token；表格放不下时各列按理想宽度的比例收缩、触底的列钉在下限、余下列重新分配剩余宽度（水位填充），放得下时停在理想宽度；效果是表格宽度始终等于容器宽度、列随浏览器宽度动态伸缩，只有容器窄于 Σ下限 才出现横向滚动条（实现参考 coding-proxy 的 `fitColumnWidths` / `ConfigTab.fitColumns`，`ResizeObserver` 跟随容器变化）。禁止给 `<col>` / `<th>` 写含 `min()` / `max()` 的宽度（`table-layout: fixed` 下浏览器会当作 auto，Chrome 实测），禁止表格 `min-width: max-content`（绕过整套拟合）；
+  3. **溢出处理与 Tooltip**：列名与单元格内容默认禁止折行（保持单行显示）。超出列宽的部分使用省略号（`...`）物理截断，并配置 Tooltip 悬浮展示完整内容；渲染后与每次列宽拟合后都要立即为溢出节点补 `title`（不再溢出时撤掉，显式 `title` 优先），不等悬停才补；
 - **UI Form Design Norms（UI 表单设计规范）**：
   1. **字段 label 与输入控件对一致性**：表单中字段的 label 与输入控件对应当总是处在同一行（不要各占一行），此外 label 一律仅占 1/12 的宽度，label 长度超过占位宽度时直接截断，并使用 Tooltip 显示完整 label；
   2. **Field 的 label 与说明文案**：Field 的 label 统一使用英文词汇，说明文案一律使用 label 右侧的 提示 Tooltip 进行显示；
