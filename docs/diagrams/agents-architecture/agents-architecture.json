@@ -7,7 +7,7 @@
     "quality_profile": "showcase",
     "output": "agents-architecture.html",
     "viewBox": [
-      1380,
+      1212,
       626
     ],
     "legend": {
@@ -27,7 +27,7 @@
       "url": "https://github.com/ThreeFish-AI/agents.md",
       "provider": "github",
       "link_mode": "web",
-      "revision": "2bec20f216c0cc8cce2f627b0a8b82aca5135e83"
+      "revision": "c9efc95dd04450814f422e5941437b2903eb75ad"
     }
   },
   "components": [
@@ -37,11 +37,11 @@
       "label": "道",
       "sublabel": "第一性原理 · 熵减底线",
       "pos": [
-        70,
+        40,
         63
       ],
       "size": [
-        180,
+        160,
         70
       ],
       "sources": [
@@ -58,11 +58,11 @@
       "label": "上下文驱动",
       "sublabel": "Context-Driven",
       "pos": [
-        310,
+        240,
         36
       ],
       "size": [
-        244,
+        222,
         56
       ]
     },
@@ -72,11 +72,11 @@
       "label": "最小干预",
       "sublabel": "Minimal Intervention",
       "pos": [
-        572,
+        480,
         36
       ],
       "size": [
-        244,
+        222,
         56
       ]
     },
@@ -86,11 +86,11 @@
       "label": "循证工程",
       "sublabel": "Evidence-Based",
       "pos": [
-        834,
+        720,
         36
       ],
       "size": [
-        244,
+        222,
         56
       ]
     },
@@ -100,11 +100,11 @@
       "label": "系统完整性",
       "sublabel": "Systemic Integrity",
       "pos": [
-        1096,
+        960,
         36
       ],
       "size": [
-        244,
+        222,
         56
       ]
     },
@@ -114,11 +114,11 @@
       "label": "知识结晶",
       "sublabel": "Knowledge Crystallization",
       "pos": [
-        310,
+        240,
         104
       ],
       "size": [
-        244,
+        222,
         56
       ]
     },
@@ -128,11 +128,11 @@
       "label": "主动导航",
       "sublabel": "Proactive Navigation",
       "pos": [
-        572,
+        480,
         104
       ],
       "size": [
-        244,
+        222,
         56
       ]
     },
@@ -142,11 +142,25 @@
       "label": "低熵表达",
       "sublabel": "Low-Entropy Expression",
       "pos": [
-        834,
+        720,
         104
       ],
       "size": [
-        244,
+        222,
+        56
+      ]
+    },
+    {
+      "id": "dao-human",
+      "type": "cloud",
+      "label": "活人气息",
+      "sublabel": "Human Voice",
+      "pos": [
+        960,
+        104
+      ],
+      "size": [
+        222,
         56
       ]
     },
@@ -156,17 +170,17 @@
       "label": "法",
       "sublabel": "架构级思考定式",
       "pos": [
-        70,
+        40,
         267
       ],
       "size": [
-        180,
+        160,
         70
       ],
       "sources": [
         {
           "path": "AGENTS.md",
-          "line": 21,
+          "line": 22,
           "label": "法 · 架构原则定义"
         }
       ]
@@ -177,11 +191,11 @@
       "label": "规划先行",
       "sublabel": "Plan-First Default",
       "pos": [
-        310,
+        240,
         240
       ],
       "size": [
-        244,
+        222,
         56
       ]
     },
@@ -191,11 +205,11 @@
       "label": "子代理并发",
       "sublabel": "Subagent Strategy",
       "pos": [
-        572,
+        480,
         240
       ],
       "size": [
-        244,
+        222,
         56
       ]
     },
@@ -205,11 +219,11 @@
       "label": "交付前验证",
       "sublabel": "Verification Before Done",
       "pos": [
-        834,
+        720,
         240
       ],
       "size": [
-        244,
+        222,
         56
       ]
     },
@@ -219,11 +233,11 @@
       "label": "复用驱动",
       "sublabel": "Reuse-Driven",
       "pos": [
-        1096,
+        960,
         240
       ],
       "size": [
-        244,
+        222,
         56
       ]
     },
@@ -233,11 +247,11 @@
       "label": "边界管理",
       "sublabel": "Boundary Management",
       "pos": [
-        310,
+        240,
         308
       ],
       "size": [
-        244,
+        222,
         56
       ]
     },
@@ -247,11 +261,11 @@
       "label": "正交分解",
       "sublabel": "Orthogonal Decomposition",
       "pos": [
-        572,
+        480,
         308
       ],
       "size": [
-        244,
+        222,
         56
       ]
     },
@@ -261,11 +275,11 @@
       "label": "单一事实源",
       "sublabel": "Single Source of Truth",
       "pos": [
-        834,
+        720,
         308
       ],
       "size": [
-        244,
+        222,
         56
       ]
     },
@@ -275,11 +289,11 @@
       "label": "分层结构化表达",
       "sublabel": "Hierarchical Expression",
       "pos": [
-        1096,
+        960,
         308
       ],
       "size": [
-        244,
+        222,
         56
       ]
     },
@@ -289,17 +303,17 @@
       "label": "术",
       "sublabel": "可落地标准化 SOP",
       "pos": [
-        70,
+        40,
         451
       ],
       "size": [
-        180,
+        160,
         70
       ],
       "sources": [
         {
           "path": "AGENTS.md",
-          "line": 32,
+          "line": 33,
           "label": "术 · 执行规范定义"
         }
       ]
@@ -310,11 +324,25 @@
       "label": "AI 结对流水线",
       "sublabel": "AI-Pair Pipeline",
       "pos": [
-        310,
+        240,
         424
       ],
       "size": [
-        244,
+        222,
+        56
+      ]
+    },
+    {
+      "id": "shu-text",
+      "type": "frontend",
+      "label": "文本产出规约",
+      "sublabel": "Text Output Standard · Human Voice",
+      "pos": [
+        480,
+        424
+      ],
+      "size": [
+        222,
         56
       ]
     },
@@ -324,11 +352,11 @@
       "label": "卓越运营",
       "sublabel": "Git · Hooks · Issue",
       "pos": [
-        572,
+        720,
         424
       ],
       "size": [
-        244,
+        222,
         56
       ]
     },
@@ -338,11 +366,11 @@
       "label": "包管理规范",
       "sublabel": "uv · pnpm",
       "pos": [
-        834,
+        960,
         424
       ],
       "size": [
-        244,
+        222,
         56
       ]
     },
@@ -352,11 +380,11 @@
       "label": "数据库安全",
       "sublabel": "Database Safety",
       "pos": [
-        310,
+        240,
         492
       ],
       "size": [
-        244,
+        222,
         56
       ]
     },
@@ -366,11 +394,11 @@
       "label": "文档与表达规约",
       "sublabel": "Documentation Standards",
       "pos": [
-        572,
+        480,
         492
       ],
       "size": [
-        244,
+        222,
         56
       ]
     },
@@ -380,11 +408,11 @@
       "label": "UI 设计规范",
       "sublabel": "UI Design Norms",
       "pos": [
-        834,
+        720,
         492
       ],
       "size": [
-        244,
+        222,
         56
       ]
     }
@@ -401,7 +429,8 @@
         "dao-integrity",
         "dao-crystallization",
         "dao-navigation",
-        "dao-entropy"
+        "dao-entropy",
+        "dao-human"
       ]
     },
     {
@@ -424,6 +453,7 @@
       "label": "Tactics · 执行规范",
       "wraps": [
         "shu",
+        "shu-text",
         "shu-pipeline",
         "shu-operations",
         "shu-package",
@@ -457,7 +487,7 @@
       "title": "道 · 确立第一性原理",
       "items": [
         "以「熵减」为底线，对抗软件系统的无序熵增",
-        "警惕表达与决策混乱带来的协作与商业损失"
+        "文字要像活人写的，不以「没有 AI 味」为达标"
       ]
     },
     {
