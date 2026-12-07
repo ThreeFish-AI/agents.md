@@ -12,9 +12,9 @@
 
 > 🖱️ [交互版图表](./docs/diagrams/agents-architecture/agents-architecture.html)（亮/暗主题自适应 · 缩放聚焦 · 关系追溯，下载后本地打开；图表源文件见 [agents-architecture.json](./docs/diagrams/agents-architecture/agents-architecture.json)）
 
-- **道 (Mindset)**：确立系统的第一性原理，将“熵减”作为底线，警惕因表达与决策混乱带来的巨大商业与协作损失。
+- **道 (Mindset)**：确立系统的第一性原理，将“熵减”作为底线，警惕因表达与决策混乱带来的巨大商业与协作损失；一切文本产出要像活人写的，不以「没有 AI 味」为达标。
 - **法 (Strategy)**：提供架构级思考定式，主张“Plan-First Default”与“Verification Before Done”，提倡多模型复合嵌套与算力换空间。
-- **术 (Tactics)**：固化可落地的标准化 SOP，包含严格的包管理工具链（统一 `uv` 与 `pnpm`）、Git / Issue 纪律、图文并茂的可视化规范、内容现行态约束与浏览器验证安全红线。
+- **术 (Tactics)**：固化可落地的标准化 SOP，包含文本产出规约（活人气息四判据与换项目测试）、严格的包管理工具链（统一 `uv` 与 `pnpm`）、Git / Issue 纪律、图文并茂的可视化规范、内容现行态约束与浏览器验证安全红线。
 
 ---
 
@@ -26,7 +26,7 @@
 | ----------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------ |
 | **[全局总纲](./AGENTS.md)**                                     | 协作协议核心定义源，统领“道、法、术”全局行为边界。                                                    |
 | **[表达逻辑模型](./docs/structured-expression-framework.md)**   | 融合 PREP、金字塔原理、SCQA、STAR 四大模型，定义多层级复合嵌套表达体系。                              |
-| **[自然语言表达规范](./docs/plain-language-specifications.md)** | 以五层 37 条可判定规则治理叙述性产出的用词、句式、篇章、语气与中文反翻译腔，删净 AI 腔。              |
+| **[自然语言表达规范](./docs/plain-language-specifications.md)** | 以五层 37 条可判定规则删净叙述性产出里的 AI 腔与中文翻译腔，并用活人气息四判据（挂事实、给取舍、留坑、像对同事说话）与换项目测试保证文本像活人写的。 |
 | **[术语与本地化规范](./docs/terminology-specifications.md)**    | 坚持语义保真与认知熵减，约束 Harness、Agent 等专业术语强制保留英文原词。                              |
 | **[内容现行态规范](./docs/content-currency-specifications.md)** | 文档正文只承载现行态，版本与变更痕迹仅由 Git 历史承载；含四类禁止形态、载体与合法性豁免及 grep 判据。 |
 | **[Markdown 源码排版规范](./docs/markdown-source-layout-specifications.md)** | 正文一段占一个物理行，句内与句间均禁手动折行；含豁免清单、反方回应、正负例与 awk 检测门禁等。 |

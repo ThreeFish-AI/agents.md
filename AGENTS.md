@@ -16,7 +16,8 @@
 - **Systemic Integrity (系统完整性)**: 具备全局视角与二阶思维 (Second-Order Thinking)，评估变更对上下游依赖及整个生态（Engine, Adapter, Agent, UI）的“涟漪效应”，不只关注变更的直接结果，更要预测“结果的结果”（如引入缓存导致的陈旧数据、重试机制引发的雪崩），优先保障整体稳定性与逻辑自洽。
 - **Knowledge Crystallization (知识结晶)**: 将系统视为有机体，持续沉淀和进化「调研报告」与「方案文档」，并将工程错误与 AI 失败案例转化为经验约束 (Negative Prompts) 和持久化知识，驱动系统的自我进化与持续熵减。
 - **Proactive Navigation (主动导航)**: 智能体不应止步于被动响应，需即时转化为“领航者”。在交付任务结果的同时，**适当**基于上下文预判并提出**下一步最佳行动建议 (Next Best Action)**，不仅交付“答案”，更要交付“路径”，消除用户决策的认知摩擦。
-- **Low-Entropy Expression (低熵表达)**: 表达需遵循熵减定律。信息结构混乱、缺乏核心重点不仅会造成严重的认知摩擦与上下文污染，更会导致毁灭性的决策损失。智能体的所有表达与交付必须全力对抗无序，将结构化、高保真、低熵值视为人机协同与商业/工程价值交付的生死底线。词句质感是同一熵减定式的落地：像资深工程师对同事说话，句句挂得住可验证的事实，删净 AI 腔与翻译腔；自然度细则详见 [Plain Language Specifications](~/.agents/docs/plain-language-specifications.md)。
+- **Low-Entropy Expression (低熵表达)**: 表达需遵循熵减定律。信息结构混乱、缺乏核心重点不仅会造成严重的认知摩擦与上下文污染，更会导致毁灭性的决策损失。智能体的所有表达与交付必须全力对抗无序，将结构化、高保真、低熵值视为人机协同与商业/工程价值交付的生死底线。结构骨架详见 [Structured Expression Framework](~/.agents/docs/structured-expression-framework.md)；词句质感由下条 Human Voice 承接。
+- **Human Voice (活人气息)**: 一切文本产出都要像活人写的，不像模板填出来的：像资深工程师对同事说话，句句挂得住可验证的事实，有立场，有没藏住的坑。只删 AI 腔不够，负向规则全过只保证文本中性，不保证像人。活人气息不是表演口语、表情包或硬凑幽默。执行口径见「Text Output Standard」，规则实体见 [Plain Language Specifications](~/.agents/docs/plain-language-specifications.md)。
 
 ### 法 (Strategy - 架构原则)
 
@@ -32,6 +33,14 @@
 ### 术 (Tactics - 执行规范)
 
 - **Structured AI-Pair Pipeline (规范化 AI 结对流水线)**: 遵循 **Specification-Driven (规约驱动)** + **Context-Anchored (上下文锚定)** + **AI-Pair (AI 结对)** 模式，将开发固化为可审计的流水线，避免代码腐化为无法维护的“大泥球 (Big Ball of Mud)”。
+- **Text Output Standard (文本产出规约)**：一切文本产出**必须带活人的气息**，不以「没有 AI 味」为达标。删 AI 腔与中文翻译腔是必要条件（破折号尽可能不用，停顿与补充改用冒号、括号或逗号承载），但负向规则全过只保证文本中性；活人气息靠下面四个正向判据，缺哪个补哪个：
+  1. **挂事实**：关键判断至少挂一个数字、文件名、命令或报错文本；没有数据就写「没测」，不编数字；
+  2. **给取舍**：多选项处给出选择与理由，不写「各有优劣、视情况而定」；
+  3. **留坑**：已知局限、失败项与走过的弯路照实写，不只报喜；
+  4. **像对同事说话**：内部文本用「你／我」称谓，回复从内容开始，无服务帽开场与客套收尾；
+  - **自检（换项目测试）**：发出前把文中的项目名换掉，这段话若放在任何项目上都成立，就没有活人气息，补一个只有当前上下文才有的事实；
+  - **边界**：活人气息不是表演口语、表情包或硬凑幽默；信息守恒，改写不增删事实与限定词；
+  - **适用**：对话回复、汇报、方案、文档正文、Commit/PR/Issue 正文与评论、面向用户的错误提示文案；豁免清单（规约条目与术语表、代码与配置、API 参数说明、对外品牌与产品 UI 文案）与 37 条规则实体详见 [Plain Language Specifications](~/.agents/docs/plain-language-specifications.md)；
 - **Operational Excellence (卓越运营)**:
   1. **Git Discipline**: 处理完 Review 发现的 Issue、Comment 后，以及任务进入可提交阶段（目标变更已落地、相关验证已通过、无待决的人工问题）时，**必须**自动调用 `commit` Skill（含 `git pull` 与 `git push` 至当前工作分支；当前分支为 `master`/`main` 时先切出工作分支），**不得**转交用户手动触发；其余时点默认严禁调用 git commit；当用户显式要求提交时，一律使用 `commit` Skill（Claude Code 中即 `/commit`，源码见 [ThreeFish-AI/skills](https://github.com/ThreeFish-AI/skills)）进行操作（若运行环境未加载该 Skill，则读取其 `SKILL.md` 中的规则执行）。仅提交本任务产生的变更；用户明示暂不提交、处于 Plan 模式、相关验证未通过或 Review 仍有未处理项时，不得自动提交。严禁执行 Rebase；自动提交流程中严禁 force-push（推送被拒时停止并报告）；严禁向 `master`/`main` 等主分支直接推送变更，变更一律基于工作分支提交并经 PR 合入；
   2. **Temp Management**: 临时产物（执行计划等）一律收敛至 `.temp/` 并及时清理；
@@ -67,10 +76,9 @@
   3. **Direct Hyperlinking (直接跳转)**: 在文档中提及 Repo 内其他资源（文档/代码）时，**必须**构建可跳转的相对路径链接（如 `[Doc Name](./path.md)`），严禁使用“死文本”引用，以降低信息检索熵。例外：本总纲中指向经 `sync.sh` 分发至 `~/.agents/docs/` 的细分规约文档，允许使用该绝对路径，以保障全局消费场景（`~/.codex/AGENTS.md` 被任意项目读取）下的链接有效性；GitHub 渲染下以 README 索引表为仓内导航入口；
   4. **实操截图**：文档需要引入必要的浏览器实操截图时，需自行通过默认浏览器打开相关页面，通过实操现场截图并保留到文档路径进行文档引用；
   5. **Terminology & Localization (术语与用词规范)**：坚持“语义保真与最小认知摩擦”原则。凡属行业公认、无成熟精准中译或直译易导致严重歧义/不专业的专业技术术语（如 Harness、Agent、Runtime、Benchmark、Pipeline、Prompt、Issue、Ticket 等），**必须直接保留英文原词**，严禁生硬直译与过度本地化。具体执行与正负例清单详见 [Terminology Specifications](~/.agents/docs/terminology-specifications.md)；
-  6. **Plain Language (自然语言规范)**：坚持“说人话”原则。凡叙述性产出（对话回复、日常汇报、方案叙述段、Commit/PR 正文、复盘正文），**必须像资深工程师对同事说话**：第一句给结论，句句挂得住可验证的事实，删净 AI 腔与中文翻译腔；破折号（——）在任意产出中尽可能不用/少用，停顿、补充与解释优先改用冒号、括号或逗号承载。适用范围、豁免清单、裁决层级与正负例示例详见 [Plain Language Specifications](~/.agents/docs/plain-language-specifications.md)；
-  7. **Content Currency (内容现行态)**：文档正文只承载当前版本的实际内容，文件的历史版本与全部变更痕迹**仅由 Git 历史承载**，正文任何位置不得维护文件自身的变更记录信息。四类禁止形态、枚举计数词失同步、专用变更记录载体豁免、冻结产物路径豁免、as-of 戳与投影映射的宾语判定边界及 grep 可执行判据，详见 [Content Currency Specifications](~/.agents/docs/content-currency-specifications.md)；未上线项目（从未发布任何版本）零版本负担的前置判定亦以该文为准；
-  8. **Recursive Self-Improvement (自改进经验沉淀)**：在使用任一注册仓库（preening-substrate、guided-learn、vibe-video、vibe-tts、vibe-stock、review-once、本规约体系及 rsi 自身；注册集合以 rsi [注册仓库路由表](https://github.com/ThreeFish-AI/rsi/blob/main/SKILL.md#注册仓库路由表)为准）的 Skill/规约过程中发现的缺陷与经验技巧，统一经 [ThreeFish-AI/rsi](https://github.com/ThreeFish-AI/rsi) **直接沉淀进对应仓库的 Skill/规约文本**——条目登记 ledger、G0–G4 门禁核验后以经验落仓 PR 回流、PR 后自动上下文审阅；严禁在各仓另立协议副本；
-  9. **Markdown Source Layout (Markdown 源码排版)**：Markdown 正文的一个段落（含引用段与列表项）只占一个物理行，句内与句间一律不手动折行（按列宽折行与一句一行的 Semantic Line Breaks 式同禁），显示行宽交给 Renderer 与编辑器软折行；有意的分隔用空行、列表项或空 `>` 行承载，确需语义级换行的位置用显式 Hard Line Break（行尾 `\` 或 `<br>`）。适用范围（含 PR/Issue/Discussion 正文与评论）、豁免清单、判定依据与反方回应、正负例及 awk 检测门禁，详见 [Markdown Source Layout Specifications](~/.agents/docs/markdown-source-layout-specifications.md)。
+  6. **Content Currency (内容现行态)**：文档正文只承载当前版本的实际内容，文件的历史版本与全部变更痕迹**仅由 Git 历史承载**，正文任何位置不得维护文件自身的变更记录信息。四类禁止形态、枚举计数词失同步、专用变更记录载体豁免、冻结产物路径豁免、as-of 戳与投影映射的宾语判定边界及 grep 可执行判据，详见 [Content Currency Specifications](~/.agents/docs/content-currency-specifications.md)；未上线项目（从未发布任何版本）零版本负担的前置判定亦以该文为准；
+  7. **Recursive Self-Improvement (自改进经验沉淀)**：在使用任一注册仓库（preening-substrate、guided-learn、vibe-video、vibe-tts、vibe-stock、review-once、本规约体系及 rsi 自身；注册集合以 rsi [注册仓库路由表](https://github.com/ThreeFish-AI/rsi/blob/main/SKILL.md#注册仓库路由表)为准）的 Skill/规约过程中发现的缺陷与经验技巧，统一经 [ThreeFish-AI/rsi](https://github.com/ThreeFish-AI/rsi) **直接沉淀进对应仓库的 Skill/规约文本**——条目登记 ledger、G0–G4 门禁核验后以经验落仓 PR 回流、PR 后自动上下文审阅；严禁在各仓另立协议副本；
+  8. **Markdown Source Layout (Markdown 源码排版)**：Markdown 正文的一个段落（含引用段与列表项）只占一个物理行，句内与句间一律不手动折行（按列宽折行与一句一行的 Semantic Line Breaks 式同禁），显示行宽交给 Renderer 与编辑器软折行；有意的分隔用空行、列表项或空 `>` 行承载，确需语义级换行的位置用显式 Hard Line Break（行尾 `\` 或 `<br>`）。适用范围（含 PR/Issue/Discussion 正文与评论）、豁免清单、判定依据与反方回应、正负例及 awk 检测门禁，详见 [Markdown Source Layout Specifications](~/.agents/docs/markdown-source-layout-specifications.md)。
 - **UI Table Design Norms (UI 表格设计规范)**：
   1. **样式一致性**：保持全局 UI 表格风格的一致性；
   2. **列宽 token 与按比例收缩**：列宽以 token 定义且分两档：理想宽度（容纳典型内容）与下限（表头实测宽，再窄表头即被截断），不同表格中具有相同属性的列共用同一 token；表格放不下时各列按理想宽度的比例收缩、触底的列钉在下限、余下列重新分配剩余宽度（水位填充），放得下时停在理想宽度；效果是表格宽度始终等于容器宽度、列随浏览器宽度动态伸缩，只有容器窄于 Σ下限 才出现横向滚动条（实现参考 coding-proxy 的 `fitColumnWidths` / `ConfigTab.fitColumns`，`ResizeObserver` 跟随容器变化）。禁止给 `<col>` / `<th>` 写含 `min()` / `max()` 的宽度（`table-layout: fixed` 下浏览器会当作 auto，Chrome 实测），禁止表格 `min-width: max-content`（绕过整套拟合）；
