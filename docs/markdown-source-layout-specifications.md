@@ -134,4 +134,5 @@ END { exit (n>0) }' "$@"
 - **与 [Terminology Specifications](./terminology-specifications.md)**：该规范「中英文混排与排版规范 (Typography)」节治理行内字符级排版（盘古之白、专有名词大小写、行内代码），本规范治理物理行级布局（一段一行）；同一行内的字符与间距问题归彼，行的切分归此；
 - **与 [Plain Language Specifications](./plain-language-specifications.md)**：该规范治叙述性产出的措辞质感，本规范治正文的物理行切分，对象正交；同一段落措辞与行布局分别命中两规范时互不豁免；
 - **与 [Content Currency Specifications](./content-currency-specifications.md)**：该规范治正文的内容时态，本规范治正文的行布局；句内折行会让按整句检索的 grep 判据零命中，本规范的检测器是该规范判据可靠性的前置条件；
+- **与 [Document Architecture Specifications](./document-architecture-specifications.md)**：该规范治单篇文档的章节预算（6 章上下、硬上限 8 章）、6,000 字正文上限与顶层总分结构，本规范治正文源码的物理行切分（一段一行），颗粒度正交、交付时并行过门；
 - **与 [AGENTS.md](../AGENTS.md)「Visual Documentation」条目**：图源与图产物文件（A 档 candidate JSON / SVG / HTML、B 档 `.mmd`）非 Markdown 正文，不在本规范辖域；文档正文内嵌的 mermaid 决策图与 ASCII 图属 fenced code 豁免，图产物的嵌入方式仍以该条目为准。

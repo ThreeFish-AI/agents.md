@@ -14,7 +14,7 @@
 
 - **道 (Mindset)**：确立系统的第一性原理，将“熵减”作为底线，警惕因表达与决策混乱带来的巨大商业与协作损失；一切文本产出要像活人写的，不以「没有 AI 味」为达标。
 - **法 (Strategy)**：提供架构级思考定式，主张“Plan-First Default”与“Verification Before Done”，提倡多模型复合嵌套与算力换空间。
-- **术 (Tactics)**：固化可落地的标准化 SOP，包含文本产出规约（活人气息四判据与换项目测试）、严格的包管理工具链（统一 `uv` 与 `pnpm`）、Git / Issue 纪律、图文并茂的可视化规范、内容现行态约束与浏览器验证安全红线。
+- **术 (Tactics)**：固化可落地的标准化 SOP，包含文本产出规约（活人气息四判据与换项目测试）、严格的包管理工具链（统一 `uv` 与 `pnpm`）、Git / Issue 纪律、图文并茂的可视化规范、文档架构与内容现行态约束以及浏览器验证安全红线。
 
 ---
 
@@ -30,6 +30,7 @@
 | **[术语与本地化规范](./docs/terminology-specifications.md)**    | 坚持语义保真与认知熵减，约束 Harness、Agent 等专业术语强制保留英文原词。                              |
 | **[内容现行态规范](./docs/content-currency-specifications.md)** | 文档正文只承载现行态，版本与变更痕迹仅由 Git 历史承载；含四类禁止形态、载体与合法性豁免及 grep 判据。 |
 | **[Markdown 源码排版规范](./docs/markdown-source-layout-specifications.md)** | 正文一段占一个物理行，句内与句间均禁手动折行；含豁免清单、反方回应、正负例与 awk 检测门禁等。 |
+| **[文档架构规范](./docs/document-architecture-specifications.md)** | 约束单篇文档体量预算（6 章上下、硬上限 8 章、正文 ≤ 6,000 字）与总分/总分总自解释结构；含统计口径、豁免清单、拆分路径与检测门禁。 |
 | **[浏览器验证协议](./docs/browser-validation.md)**              | Agent 浏览器自动化与真实用户登录态安全协议，明确 OAuth / Sandbox 红线。                                   |
 | **[学术引用规范](./docs/reference-specifications.md)**          | 核心决策追溯所必须遵循的 IEEE 标准引用格式。                                                          |
 | **[全局同步脚本](./sync.sh)**                                   | 一键将本仓库规约与细分文档应用/分发至本机全局环境。                                                   |
